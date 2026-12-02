@@ -37,6 +37,7 @@ from config import (
 from services.ai_service import AIService
 from services.errors import ServiceError
 from services.speech_service import SpeechService
+from services.tts_service import TTSService
 
 logging.basicConfig(
     level=logging.INFO,
@@ -49,6 +50,7 @@ _LOOPBACK_HOSTS = {"127.0.0.1", "::1", "localhost"}
 
 speech_service = SpeechService()
 ai_service = AIService()
+tts_service = TTSService()
 _busy_flag = False
 _busy_owner = 0
 
@@ -101,6 +103,12 @@ class GreetRequest(BaseModel):
     language: str = "en"
 
 
+class TtsRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=800)
+    language: str
+    gender: str = "auto"
+
+
 @app.middleware("http")
 async def local_only(request: Request, call_next):
     client_host = request.client.host if request.client else None
@@ -132,8 +140,10 @@ async def validation_handler(_request: Request, exc: RequestValidationError):
         message = "No recording was attached. Speak, then stop the recording."
     elif "conversation_id" in missing:
         message = "The conversation id is missing. Refresh the page and try again."
+    elif "text" in missing:
+        message = "Enter a sentence to speak."
     elif "language" in missing:
-        message = "Choose Hindi, Marathi, or English for the opening greeting."
+        message = "Choose Hindi, Marathi, or English."
     else:
         message = "Some information sent to the server was invalid."
     return JSONResponse(status_code=422, content={"detail": message})
@@ -181,8 +191,30 @@ def health():
         "whisper_compute_type": WHISPER_COMPUTE_TYPE,
         "whisper_status": whisper["whisper_status"],
         "whisper_message": whisper["whisper_error"],
+        "tts_engine": tts_service.get_tts_status()["active_engine"],
+        "tts_neural_loaded": False,
         "message": ollama["message"],
     }
+
+
+@app.get("/voices")
+def voices(language: str = "en", gender: str = "auto"):
+    return tts_service.get_available_voices(language, gender)
+
+
+@app.get("/tts/status")
+def tts_status():
+    return tts_service.get_tts_status()
+
+
+@app.post("/tts/test")
+async def tts_test(body: TtsRequest):
+    return await _to_thread(tts_service.generate_speech, body.text, body.language, body.gender)
+
+
+@app.get("/tts/audio/{file_id}")
+def tts_audio(file_id: str):
+    return FileResponse(tts_service.audio_path(file_id), media_type="audio/wav")
 
 
 @app.post("/reset")

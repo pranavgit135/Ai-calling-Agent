@@ -248,10 +248,15 @@ button:focus-visible, select:focus-visible {
 
 .lamp.ready, .lamp.speaking { background: var(--ok); }
 .lamp.listening { background: var(--copper); }
-.lamp.processing, .lamp.generating { background: var(--blue); }
+.lamp.processing, .lamp.generating, .lamp.preparing { background: var(--blue); }
 .lamp.error { background: var(--danger); }
 
 .session { margin: 12px 0 18px; }
+
+#ttsPlayer, #testVoice {
+  margin: 12px 18px 0;
+  width: calc(100% - 36px);
+}
 
 .conversation-head { padding-bottom: 8px; }
 
@@ -321,7 +326,8 @@ button:focus-visible, select:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   .lamp.listening,
   .lamp.processing,
-  .lamp.generating {
+  .lamp.generating,
+  .lamp.preparing {
     animation: pulse 1.2s ease-in-out infinite;
   }
 }

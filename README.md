@@ -1,6 +1,14 @@
 # Geo Softech Local AI Calling Agent
 
-Local prototype of an outbound sales call for **Geo Softech Development Company**. The prospect speaks into the computer microphone. Faster-Whisper transcribes the audio on the CPU. Ollama, running on this PC, writes the reply. Chrome speaks it with an installed voice.
+## Phase 2 voice engine
+
+Indic-Speak and AI4Bharat Indic Parler-TTS were checked and are **not installed**. Indic-Speak is a 3.78 billion parameter bfloat16 model, about 7.6 GB of weights before its audio decoder. Indic Parler-TTS is a 938 million parameter float32 checkpoint, about 3.8 GB, and CPU runs of it have been reported to use much more memory than the file. Either one would compete with Windows, Whisper, and Ollama on an 8 GB PC. The paid Indic-Speak API is not used.
+
+The speaking engine that actually runs is **Windows System.Speech**. It speaks with a voice installed on this PC and reports that voice’s gender only when Windows provides it. Hindi and Marathi play through the browser’s SpeechSynthesis API when Windows has no matching voice. Those browser voices are not AI4Bharat voices.
+
+No extra Python package is required for this voice path. Start the app the same way as Phase 1, then use **Test Voice** on the page. `GET /voices`, `GET /tts/status`, and `POST /tts/test` are the new endpoints. `/chat` is unchanged.
+
+Local prototype of an outbound sales call for **Geo Softech Development Company**. The prospect speaks into the computer microphone. Faster-Whisper transcribes the audio on the CPU. Ollama, running on this PC, writes the reply. Windows speaks the reply when a matching voice is installed, and Chrome speaks it otherwise.
 
 Nothing is sent to a paid AI API or a telephone network. The app listens only on `127.0.0.1`.
 

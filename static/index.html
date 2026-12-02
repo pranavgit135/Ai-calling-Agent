@@ -21,6 +21,7 @@
         <span class="chip" id="chipBackend" data-state="idle">Checking backend</span>
         <span class="chip" id="chipOllama" data-state="idle">Checking Ollama</span>
         <span class="chip" id="chipWhisper" data-state="idle">Speech model</span>
+        <span class="chip" id="chipTts" data-state="idle">Speech output</span>
       </div>
       <p class="system-message" id="systemMessage">Checking this computer…</p>
     </div>
@@ -50,20 +51,34 @@
       </div>
 
       <div class="field">
-        <label for="voiceSelect">Voice</label>
-        <select id="voiceSelect"></select>
+        <label for="voiceLanguage">Voice language</label>
+        <select id="voiceLanguage">
+          <option value="auto">Automatic (match the reply)</option>
+          <option value="hi">Hindi</option>
+          <option value="mr">Marathi</option>
+          <option value="en">English</option>
+        </select>
       </div>
 
       <div class="field">
-        <label for="genderFilter">Voice gender filter</label>
-        <select id="genderFilter">
-          <option value="all">All voices</option>
-          <option value="female">Female, when identified</option>
-          <option value="male">Male, when identified</option>
-          <option value="unspecified">Gender not indicated</option>
+        <label for="genderPreference">Voice gender preference</label>
+        <select id="genderPreference">
+          <option value="auto">Automatic</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
         </select>
-        <p class="help" id="genderHelp">Gender is shown only when the voice name or the browser states it. A voice is never labeled male or female from the sound alone.</p>
+        <p class="help" id="genderHelp">A Windows voice is labeled male or female only when Windows reports that gender. A browser voice is labeled only when its name or the browser says so. Neither list is an AI4Bharat voice.</p>
       </div>
+
+      <div class="field">
+        <label for="voiceSelect">Browser voice list</label>
+        <select id="voiceSelect"></select>
+      </div>
+
+      <p class="help" id="selectedVoice">Checking installed voices…</p>
+      <p class="help" id="ttsStatus" hidden></p>
+      <button type="button" class="ghost" id="testVoice">Test Voice</button>
+      <audio id="ttsPlayer" controls hidden></audio>
 
       <p class="note" id="voiceNote" hidden></p>
 
@@ -91,7 +106,7 @@
   </main>
 
   <footer class="footer">
-    <p>Audio and conversation stay on this computer. No telephone network is connected. Speech is played by the voices installed in this browser.</p>
+    <p>Audio and conversation stay on this computer. No telephone network is connected. Speech uses an installed Windows voice when one matches the language, and a browser voice when it does not. These are not AI4Bharat voices.</p>
   </footer>
 
   <script src="/static/app.js"></script>
