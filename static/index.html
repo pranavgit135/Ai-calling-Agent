@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geo Softech Local AI Calling Agent</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">GS</div>
+      <div>
+        <h1>Geo Softech Development Company</h1>
+        <p class="product">Local AI Calling Agent</p>
+      </div>
+    </div>
+    <div class="system" aria-live="polite">
+      <p class="system-label">Local system status</p>
+      <div class="chips">
+        <span class="chip" id="chipBackend" data-state="idle">Checking backend</span>
+        <span class="chip" id="chipOllama" data-state="idle">Checking Ollama</span>
+        <span class="chip" id="chipWhisper" data-state="idle">Speech model</span>
+      </div>
+      <p class="system-message" id="systemMessage">Checking this computer…</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls" aria-labelledby="controls-title">
+      <div class="panel-head">
+        <h2 id="controls-title">Agent controls</h2>
+        <p class="lede">You are the prospect. The assistant speaks first, then listens. It only offers website, web app, custom software, mobile app, and business automation work.</p>
+      </div>
+
+      <div class="field">
+        <label for="openingLanguage">Opening language</label>
+        <select id="openingLanguage">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="mr">Marathi</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary" id="startCall">Start Call</button>
+        <button type="button" class="primary alt" id="startSpeaking">Start Speaking</button>
+        <button type="button" class="stop" id="stopRecording" disabled>Stop Recording</button>
+        <button type="button" class="ghost" id="resetConversation">Reset Conversation</button>
+      </div>
+
+      <div class="field">
+        <label for="voiceSelect">Voice</label>
+        <select id="voiceSelect"></select>
+      </div>
+
+      <div class="field">
+        <label for="genderFilter">Voice gender filter</label>
+        <select id="genderFilter">
+          <option value="all">All voices</option>
+          <option value="female">Female, when identified</option>
+          <option value="male">Male, when identified</option>
+          <option value="unspecified">Gender not indicated</option>
+        </select>
+        <p class="help" id="genderHelp">Gender is shown only when the voice name or the browser states it. A voice is never labeled male or female from the sound alone.</p>
+      </div>
+
+      <p class="note" id="voiceNote" hidden></p>
+
+      <div class="status-row" aria-live="polite">
+        <span id="statusLamp" class="lamp ready"></span>
+        <p id="statusText">Ready</p>
+      </div>
+      <p class="help" id="processingHint" hidden>The first transcription downloads the small speech model and can take several minutes.</p>
+      <p class="banner" id="errorBanner" role="alert" hidden></p>
+      <p class="session" id="conversationMeta"></p>
+    </section>
+
+    <section class="panel transcript" aria-labelledby="conversation-title">
+      <div class="panel-head conversation-head">
+        <h2 id="conversation-title">Conversation</h2>
+        <p class="lede">Your words, the detected language, and the assistant’s reply stay in this session.</p>
+      </div>
+      <div class="messages" id="messages">
+        <div class="empty" id="emptyState">
+          <h3>No conversation yet</h3>
+          <p>Start the call, then speak in Hindi, Marathi, or English. The language is detected from your voice, including when you switch mid-call.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Audio and conversation stay on this computer. No telephone network is connected. Speech is played by the voices installed in this browser.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
